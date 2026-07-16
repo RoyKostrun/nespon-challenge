@@ -217,9 +217,3 @@ Para probar todas las funcionalidades, se crearon los siguientes registros:
 ## Autor
 
 Roy Kostrun
-
----
-
-## Licencia
-
-Este proyecto fue creado como parte de una prueba técnica para Nespon Solutions.
