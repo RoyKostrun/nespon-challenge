@@ -141,7 +141,7 @@ sf apex run test --tests AccountLevelControllerTest --code-coverage --result-for
 
 ## Cómo crear datos de ejemplo
 
-Para probar todas las funcionalidades, crear los siguientes registros:
+Para probar todas las funcionalidades, se crearon los siguientes registros:
 
 ### Cuentas (Account)
 
