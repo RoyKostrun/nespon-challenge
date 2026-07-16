@@ -202,19 +202,6 @@ Para probar todas las funcionalidades, crear los siguientes registros:
 - El filtro de Owner busca usuarios del objeto `User` estándar de Salesforce.
 - El tamaño de página por defecto es 10 registros. Puede modificarse cambiando la constante `PAGE_SIZE` en `accountLevelManager.js`.
 
----
-
-## Limitaciones conocidas
-
-- **Debounce en filtros de texto**: los filtros de Nombre y Teléfono disparan una consulta al servidor en cada pulsación de tecla (`onchange`). En un entorno con muchos registros, esto podría generar un número elevado de llamadas. Una mejora sería implementar un debounce de 300-500ms para agrupar las pulsaciones antes de lanzar la consulta.
-
-- **Sorting limitado a Name**: aunque el backend soporta sorting por `Name` y `LastModifiedDate`, en la definición de columnas del datatable solo la columna "Account Name" tiene `sortable: true`. Para habilitar sorting en "Last Modified By" habría que agregar una columna explícita de `LastModifiedDate` con `sortable: true` (actualmente se muestra `LastModifiedBy.Name`, que es un campo de relación y no se puede ordenar directamente en el datatable).
-
-- **Cache de `@AuraEnabled(cacheable=true)`**: el método `getAccounts` está marcado como cacheable para mejorar el rendimiento. Sin embargo, después de una actualización de nivel, los datos cacheados pueden tardar un instante en invalidarse. Esto se mitiga con las llamadas imperativas que fuerzan la recarga.
-
-- **Paginación con `OFFSET`**: SOQL tiene un límite de `OFFSET` de 2000 registros. Para datasets con más de 2000 registros por nivel, habría que implementar cursor-based pagination.
-
----
 
 ## Tecnologías utilizadas
 
